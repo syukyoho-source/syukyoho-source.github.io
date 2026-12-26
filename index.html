@@ -1,18 +1,76 @@
 <!DOCTYPE html>
 
-<html lang="zh-CN"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>你好呀，我是小峤。 · 周嶠楓</title><link href="style.css" rel="stylesheet"/><style>.player .slide img,.civic .slide img{aspect-ratio:auto;height:auto;object-fit:contain;background:transparent}.player .slide .still,.civic .slide .still{display:grid;place-items:center}.player .slide .still{aspect-ratio:1/1.06}.player .slide img{max-height:100%;max-width:100%;width:100%}.player .slide .still{grid-template-rows:minmax(0,1fr)}.player .slide img{height:100%}.slide figcaption{line-height:1.5}.roll .still{touch-action:pan-y}</style><link href="winter.css" rel="stylesheet"/><body><header><a class="logo" href="#top">Qiao<i>.</i></a><nav><a href="#work">一路走来</a><a href="#love">喜欢的</a><a href="#life">日常</a><a href="#future">最近</a></nav><button aria-pressed="false" id="quiet">暂停动效</button></header>
-<main id="top"><section class="hero"><div class="intro"><small><b></b> 周嶠楓　/　QIAOFENG ZHOU</small><h1>你好呀，<br/>我是小峤<i>。</i></h1><p>周嶠楓，读作 Zhōu Qiáofēng。</p><p>来日本以后，日本朋友经常很为难地问我，名字里的第二个字怎么念。</p><p>其实中国朋友也经常问。</p><p>1985 年秋天出生于中国，2008 年秋天来到日本。在大阪生活了很长一段时间，后来搬到了东京。</p><p>来日本的时候，原本只是打算读个书。</p><p>嗯……这个书读得稍微有点儿久。</p></div><div id="city"><figure class="cover"><div id="window"><img alt="从涩谷望向六本木之丘与东京塔" id="scene" src="landtokyo.jpg"/><canvas aria-hidden="true" id="rain"></canvas><div class="now">TOKYO <time id="clock"></time><a href="https://open-meteo.com/" id="meteo" rel="noopener" target="_blank"></a></div></div><button aria-label="摸摸来福" class="dog" title="来福，陪我玩二十问的那位"><svg aria-label="一只耷拉着长耳朵、趴在纸边偷看的比格犬" role="img" viewbox="0 0 210 184"><g fill="#fffdf5" stroke="#204992" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5">
+<html lang="zh-CN"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>你好呀，我是小峤。 · 周嶠楓</title><link href="style.css" rel="stylesheet"/><style>.player .slide img,.civic .slide img{aspect-ratio:auto;height:auto;object-fit:contain;background:transparent}.player .slide .still,.civic .slide .still{display:grid;place-items:center}.player .slide .still{aspect-ratio:1/1.06}.player .slide img{max-height:100%;max-width:100%;width:100%}.player .slide .still{grid-template-rows:minmax(0,1fr)}.player .slide img{height:100%}.slide figcaption{line-height:1.5}.roll .still{touch-action:pan-y}</style><link href="winter.css" rel="stylesheet"/><style>body{--ink:#10100f;--red:#ee3214;background:#fff9eb;--paper:#fff9eb}
+header,.intro small,.label{display:none}
+.hero{padding:0 0 3em;align-items:center;gap:5%}
+.intro{order:2;width:47%}
+#city{order:0;container-type:inline-size;width:48%;position:relative}
+#city header{display:block;padding:0;border:0;background:#0526c1;color:white}
+#city nav{justify-content:space-evenly;gap:0;font:bold 4cqw/2.5 sans-serif;letter-spacing:.05em}
+#city h1,.train{background-image:url(print.webp);background-repeat:no-repeat;margin:0}
+#city h1{background-size:203% auto;background-position:.47% -9.4cqw;height:116cqw;position:relative}
+#city h1 span{position:absolute;clip-path:inset(100%)}
+#window{margin-top:-2cqw;clip-path:polygon(0 5%,15% 2%,28% 5%,50% 0,71% 6%,91% 2%,100% 3%,100% 90%,85% 96%,69% 91%,48% 95%,31% 92%,17% 97%,0 99%)}
+#city #scene{height:40cqw;aspect-ratio:auto;object-position:center 53%}
+#city .dog{bottom:10cqw;width:30%;right:5%}
+#city .cover{margin:0}
+#city figcaption{padding:0 5%;font:13px/2 sans-serif}
+#quiet{position:static;color:inherit;font:12px sans-serif;border:0}
+#city .now{position:static;color:inherit;display:flex;align-items:center;gap:3cqw;height:auto;padding:1cqw 5% 0;background:none;font:bold 5cqw serif}
+#city .now time{order:-1;font:bold italic 12cqw/1 Georgia;letter-spacing:-.07em}
+.now a{margin-left:auto}
+.times{margin:0 5%;border:0;font:13px sans-serif}.times input{accent-color:var(--red)}
+#work{container-type:inline-size;padding-top:0}
+.train{background-size:203% auto;background-position:99.55% -.6cqw;height:81cqw;width:100%;clip-path:polygon(0 0,100% 0,100% 98%,64% 100%,45% 96%,0 99%)}
+h2{font:1000 clamp(32px,5vw,80px)/1.12 system-ui;letter-spacing:-.065em}
+#work h2 em{position:relative;font-style:normal}
+#work h2 em:after{content:'';position:absolute;inset:-.06em -.14em;border:.058em solid #ef3113;border-radius:49% 45% 51% 43%;transform:rotate(-11deg)}
+#love h2,#life h2{background:#0526c1;color:#fffae8;padding:.58em .4em .68em;transform:rotate(-2deg);font-weight:950}
+#life h2{background:#ec3816;transform:rotate(1deg)}
+section{border:0}.lab,.roll,.gunners,#cinema,#wind{border-radius:0}
+@media(min-width:851px){#work{display:grid;grid-template-columns:52% 43%;gap:0 5%;align-items:center}#work>*{grid-column:1/-1}#work .train{grid-column:1;height:42cqw}#work h2{grid-column:2;font-size:5cqw}#work .cols{margin-top:38px}.intro p:first-of-type{font:bold 2vw serif}}
+@media(max-width:850px){#city,.train{width:100vw;margin-left:calc((100% - 100vw)/2);align-self:start}#city{margin-bottom:22px}.train{height:81vw;background-position:99.55% -.6vw}#work h2{font-size:8.8vw;margin:4vw 0 7vw}#love h2,#life h2{font-size:10vw}.intro p:first-of-type{font-weight:bold}.hero{gap:0}.intro{display:contents}.hero .intro p{width:100%}}
+#city h1{height:117cqw}
+#window{margin-top:-13cqw;mask-image:linear-gradient(transparent,#000 39%);clip-path:polygon(0 0,100% 0,100% 91%,85% 96%,69% 91%,48% 95%,31% 92%,17% 97%,0 99%)}
+#city #scene{object-position:center 87%;height:39cqw;filter:grayscale(1) contrast(1.25);transition:filter .45s,height .6s}
+#city:focus-within #scene,#city:hover #scene{filter:none;height:58cqw;object-position:center}
+#city:has(.times:focus-within) #scene{height:39cqw;object-position:center}
+#city #scene{height:39cqw!important}
+#city .dog{bottom:9cqw}
+#city .now time{color:#10100f}
+#city .cover{isolation:isolate}
+#city #scene{object-position:center 85%}
+#city:has(.times:focus-within) #scene{object-position:center 55%}
+#city #scene{height:100cqw!important;object-position:50% 100%;position:absolute;bottom:0;transition:height .5s,filter .5s}
+#city #window{height:39cqw}
+#city:has(.times:focus-within) #scene,#city.browse #scene{height:39cqw!important;filter:none}
+#city.browse #window{mask-image:linear-gradient(transparent,#000 16%)}
+.paused #city #scene{transition:none}
+.feature{display:grid;grid-template-columns:52% 43%;align-items:center;gap:5%;margin:3em 0}
+.art{width:100%;display:block;background:top center/100% auto no-repeat;touch-action:pan-y pinch-zoom}
+.five .art{background-image:url(five.webp);aspect-ratio:941/1205}
+.sunday .art{background-image:url(sunday.webp);aspect-ratio:941/1115}
+.paris .art{background-image:url(paris.webp);aspect-ratio:941/1182}
+.feature h3{font:italic 1000 clamp(34px,4.7vw,70px)/1.04 system-ui;letter-spacing:-.06em;display:block}
+.five h3{text-decoration:underline #ed3514 4px;text-underline-offset:10px;margin-bottom:36px}
+#cinema{background:#111012;color:#fff1d6;box-shadow:0 0 0 100vmax #111012;clip-path:inset(0 -100vmax)}
+.paris{margin-top:0}.paris h3{font:700 clamp(30px,4vw,62px)/1.2 'Songti SC','Noto Serif CJK SC',serif}
+.archive{max-width:690px;margin:0 auto 36px}.fiveroll{max-width:550px}
+#love>h2{font-size:clamp(24px,4vw,56px)}
+@media(max-width:850px){.feature{display:block;margin:30px 0}.feature .art{width:100vw;margin-left:calc(50% - 50vw)}.feature h3{font-size:12vw;margin:16px 0 24px}.paris h3{font-size:10vw}.paris{margin-top:-26px}.feature p{line-height:1.75}.five h3{margin-bottom:30px}#love>h2{font-size:6vw}}
+</style><body>
+<main id="top"><section class="hero"><div class="intro"><p>周嶠楓，读作 Zhōu Qiáofēng。</p><p>来日本以后，日本朋友经常有点儿不好意思地问我，名字中间那个字怎么念。</p><p>其实吧，中国朋友也问。</p><p>1985 年秋天生在中国。2008 年，也是秋天，来了日本。先在大阪住了好多年，后来搬到东京。</p><p>来日本的时候，原本只是打算读个书。</p><p>嗯……这个书读得稍微有点儿久。</p></div><div id="city"><header><nav><a href="#work">一路走来</a><a href="#love">喜欢的</a><a href="#life">日常</a><a href="#future">最近</a></nav><h1><span>你好呀，我是小峤。</span></h1></header><figure class="cover"><div id="window"><img alt="从涩谷望向六本木之丘与东京塔" id="scene" src="landtokyo.jpg"/><canvas aria-hidden="true" id="rain"></canvas></div><button aria-label="摸摸来福" class="dog" title="来福，陪我玩二十问的那位"><svg aria-label="一只耷拉着长耳朵、趴在纸边偷看的比格犬" role="img" viewbox="0 0 210 184"><g fill="#fffdf5" stroke="#204992" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5">
 <path d="M8 147Q92 144 201 149"></path><path d="M56 47Q15 44 16 113T57 132L82 61M140 48Q190 39 194 119Q195 168 153 132L129 57" fill="#d08a4b"></path>
 <path d="M49 96Q43 36 98 32Q155 25 161 91Q176 142 110 145Q44 148 49 96Z"></path>
 <path d="M51 99Q46 40 98 34Q92 78 84 89Q68 97 51 99M116 34Q154 38 159 94Q133 98 122 78Z" fill="#d08a4b" stroke="none"></path>
 <path d="M40 151Q40 126 57 132Q78 121 83 149Q82 172 68 162Q58 173 54 163Q43 168 40 151ZM130 150Q133 123 152 132Q173 128 173 155Q169 170 159 163Q149 174 144 162Q133 169 130 150Z"></path>
 <path d="M54 163v-10m14 9v-9m76 9v-9m15 10v-9M102 115q-2 12 -14 9m14 -9q1 11 12 7" fill="none"></path>
 <g fill="#204992"><ellipse cx="76" cy="83" rx="4" ry="6"></ellipse><ellipse cx="134" cy="81" rx="4" ry="6"></ellipse><path d="M91 104Q101 99 113 104Q109 117 102 115Q95 115 91 104"></path></g>
-<path d="M158 29l11 -17m1 28 20 -10M41 28l-9 -9" stroke="#de502f"></path></g></svg><span aria-live="polite" class="speech"></span></button><figcaption><span id="caption">六本木ヒルズと東京タワー</span></figcaption></figure><div class="times"><label for="hours">拨动东京的时间</label><input id="hours" max="1439" min="0" step="1" type="range" value="990"/><button id="live">回到现在</button></div></div></section>
-<section id="work"><div class="label">01　/　OSAKA TO TOKYO</div><h2>关于我，以及我都折腾过些什么</h2><div class="cols"><div><p>小时候有很多理想，其中大部分已经忘了。比较确定的是，当时并没有想过，有一天自己会坐在东京的家里，教一个人工智能怎么干活儿。</p><p>大学在北京航空航天大学读书，后来去了大阪大学，研究激光焊接过程中的传热与流体流动。</p><p>简单来说，就是拿一束激光去照一块金属，然后想尽办法搞清楚，在那一瞬间，里面究竟发生了些什么。</p><p>为此自己用 C++ 写了好些年的程序。</p></div><div><p>那段日子很长。现在偶尔想起来，还是挺怀念的。</p><p>尤其是一个困扰了自己好几个星期的问题，在某个深夜突然想明白了的时候。那种快乐，后来工作了，倒也很少再有过。</p></div></div><div class="lab"><div class="rail"><span>01 / 研究室的夜班</span><button id="wipe">换块钢板 ↻</button></div>
+<path d="M158 29l11 -17m1 28 20 -10M41 28l-9 -9" stroke="#de502f"></path></g></svg><span aria-live="polite" class="speech"></span></button><figcaption><span id="caption">六本木ヒルズと東京タワー</span><button aria-pressed="false" id="quiet">暂停动效</button></figcaption></figure><div class="now">东京<time id="clock"></time><a href="https://open-meteo.com/" id="meteo" rel="noopener" target="_blank"></a></div><div class="times"><label for="hours">拨动东京的时间</label><input id="hours" max="1439" min="0" step="1" type="range" value="990"/><button id="live">回到现在</button></div></div></section>
+<section id="work"><div aria-label="从大阪到东京的新干线" class="train" role="img"></div><h2>关于我，<br/>以及我都<em>折腾</em>过些什么</h2><div class="cols"><div><p>小时候想干的事儿挺多的。教人工智能干活儿，这个肯定没想过。</p><p>本科在北航读的。后来去了大阪大学，研究激光焊接过程中的传热和流体流动。</p><p>激光照上去，金属熔了。嗯，这个我知道。可里头那一小汪金属液往哪儿流？为什么偏偏往那边流？</p><p>就这么点儿地方，我用 C++ 算了好几年。</p></div><div><p>现在想起来，挺怀念那段日子的。</p><p>一个问题，翻来覆去想了好几个星期。突然有一天，大半夜的，哎，想通了。那一会儿是真高兴。后来工作了，倒很少再有过那种高兴劲儿。</p></div></div><div class="lab"><div class="rail"><span>研究室的夜班</span><button id="wipe">换块钢板 ↻</button></div>
 <div class="steel"><canvas aria-label="在钢板上拖动光点，观察熔化和凝固" height="360" id="heat" width="960"></canvas><span id="tip">在这里，用光签个名。</span></div>
 <div class="rail"><button id="demo">看我写个 Q ↗</button><span class="scale">冷却　<i></i>　熔化</span></div>
-</div><p class="note">当年为了搞清楚这里面发生了什么，我写了好几年的 C++。<br/>现在你用手指划两下就行了。</p><details class="method"><summary>那钢板里面呢？</summary><p>上面是二维热扩散演示。光点经过，局部升温，热量向周围传递。亮到白热的地方冷却后，会留下一道焊痕。里面游动的细线示意熔池流动。这里省略了不少物理过程，别拿它去调机器啊。</p><figure class="pool"><svg aria-label="激光焊接时熔池内部的流动示意" role="img" viewbox="0 0 650 238"><defs><pattern height="5" id="dots" patternunits="userSpaceOnUse" width="5"><circle cx="1" cy="1" fill="#bbc7c7" r=".9"></circle></pattern><marker id="arr" markerheight="5" markerwidth="5" orient="auto" refx="9" refy="5" viewbox="0 0 10 10"><path d="M0 0 10 5 0 10Z" fill="#9e3f25"></path></marker></defs>
+</div><p class="note">你也试试？在钢板上写个字，写慢一点儿。</p><details class="method"><summary>那钢板里面呢？</summary><p>上面是二维热扩散演示。光点经过，局部升温，热量向周围传递。亮到白热的地方冷却后，会留下一道焊痕。里面游动的细线示意熔池流动。这里省略了不少物理过程，别拿它去调机器啊。</p><figure class="pool"><svg aria-label="激光焊接时熔池内部的流动示意" role="img" viewbox="0 0 650 238"><defs><pattern height="5" id="dots" patternunits="userSpaceOnUse" width="5"><circle cx="1" cy="1" fill="#bbc7c7" r=".9"></circle></pattern><marker id="arr" markerheight="5" markerwidth="5" orient="auto" refx="9" refy="5" viewbox="0 0 10 10"><path d="M0 0 10 5 0 10Z" fill="#9e3f25"></path></marker></defs>
 <path d="M12 94h626v133H12z" fill="url(#dots)" stroke="#254659"></path>
 <path d="M113 94Q325 105 537 94C432 226 210 249 113 94" fill="#ffcb82" stroke="#c95529" stroke-width="2"></path>
 <path d="M232 98Q313 104 418 98C395 154 267 160 232 98" fill="#ff9260"></path>
@@ -20,9 +78,9 @@
 <path d="M294 8h62l-22 93h-18Z" fill="#e84225" opacity=".84"></path>
 <path d="M350 38h59M450 132l65 23h35" fill="none" stroke="#213947"></path>
 <g fill="#213947" font-size="19"><text x="421" y="44">激光</text><text x="555" y="162">熔池</text></g></svg><figcaption>大阪大学　/　激光焊接熔池流动示意，非仿真结果</figcaption></figure></details><div class="career"><p>离开大学以后，去了 Honda，造汽车。</p><p>后来去了 Microsoft，搞人工智能。</p><p>再后来，做起了咨询。</p><p>至于再再后来嘛……</p><p>我自己也挺好奇的。</p></div><figure class="roll civic"><div class="slide"><button aria-label="放大 Honda Civic Type R　/　富士山下" class="still"><img alt="Honda Civic Type R　/　富士山下" loading="lazy" src="typer1.jpeg"/></button><figcaption>Honda Civic Type R　/　富士山下</figcaption></div><div class="slide" hidden=""><button aria-label="放大 Honda Civic Type R　/　白色 · 后侧视角" class="still"><img alt="Honda Civic Type R　/　白色 · 后侧视角" loading="lazy" src="typer2.jpeg"/></button><figcaption>Honda Civic Type R　/　白色 · 后侧视角</figcaption></div><div class="slide" hidden=""><button aria-label="放大 Honda Civic Type R　/　红色 · 正后方" class="still"><img alt="Honda Civic Type R　/　红色 · 正后方" loading="lazy" src="typer3.webp"/></button><figcaption>Honda Civic Type R　/　红色 · 正后方</figcaption></div><div class="controls"><button aria-label="上一张">←</button><span>1 / 3</span><button aria-label="下一张">→</button></div></figure></section>
-<section id="love"><div class="label">02　/　FAVOURITES</div><h2>有些事情，好像一直都没怎么变</h2>
-<div class="pair"><figure class="roll player"><div class="slide"><button aria-label="放大 Fernando Redondo　/　阿根廷 5 号 · 带球" class="still"><img alt="Fernando Redondo　/　阿根廷 5 号 · 带球" loading="lazy" src="redondo1.jpeg"/></button><figcaption>Fernando Redondo　/　阿根廷 5 号 · 带球</figcaption></div><div class="slide" hidden=""><button aria-label="放大 Fernando Redondo　/　阿根廷 · 国家队" class="still"><img alt="Fernando Redondo　/　阿根廷 · 国家队" loading="lazy" src="redondo2.jpeg"/></button><figcaption>Fernando Redondo　/　阿根廷 · 国家队</figcaption></div><div class="slide" hidden=""><button aria-label="放大 Fernando Redondo　/　皇家马德里 · 队友" class="still"><img alt="Fernando Redondo　/　皇家马德里 · 队友" loading="lazy" src="redondo3.jpeg"/></button><figcaption>Fernando Redondo　/　皇家马德里 · 队友</figcaption></div><div class="slide" hidden=""><button aria-label="放大 Fernando Redondo　/　皇家马德里 · 欧冠奖杯" class="still"><img alt="Fernando Redondo　/　皇家马德里 · 欧冠奖杯" loading="lazy" src="redondo4.jpeg"/></button><figcaption>Fernando Redondo　/　皇家马德里 · 欧冠奖杯</figcaption></div><div class="controls"><button aria-label="上一张">←</button><span>1 / 4</span><button aria-label="下一张">→</button></div></figure><article><h3><svg aria-hidden="true" class="ic" viewbox="0 0 48 48"><circle cx="24" cy="24" r="19"></circle><path d="m24 15 9 7-4 10H18l-4-10zM24 15V8M14 22l-8-2m12 12-5 7m16-7 6 7m-2-17 9-2M17 7l7 2 7-2M6 26l2-6 2-8M38 12l2 8 2 6M9 35l4 3 8 5m6 0 8-5 4-3"></path></svg>Arsenal</h3><p>喜欢阿森纳。</p><p>最喜欢的足球运动员是费尔南多·雷东多。</p><p>如果你恰好也喜欢他，那我们可以省去很多初次见面的寒暄。</p><p>我一直觉得，足球场上最迷人的事情之一，是一个人明明有能力把事情做得轰轰烈烈，却偏偏轻描淡写地就把它做完了。</p><p>当然，博格坎普也很迷人。</p><p>以及，我对曼联并没有什么特别的偏见。</p><p>真的。</p></article></div>
-<figure class="gunners"><img alt="阿森纳球迷挥动巨幅旗帜" loading="lazy" src="43.jpg"/><img alt="身穿阿森纳球衣的亨利鼓掌致意" loading="lazy" src="49.jpg"/><figcaption>Arsenal　/　看台上的红与白</figcaption><figcaption>Thierry Henry</figcaption></figure><div class="pair race"><article><h3><svg aria-hidden="true" class="ic" viewbox="0 0 48 48"><path d="M5 31h38l-2 6H9q-5 0-4-6ZM9 31Q4 7 24 7q16 0 18 20H26l-7-10h19M24 22h16M8 15l7 2 7 14M13 11l6 1"></path><circle cx="15" cy="23" r="2"></circle></svg>Sunday</h3><p>喜欢 F1，也喜欢 NBA。</p><p>两三百公里的时速下，一群人为了零点零几秒，花上整整一年的时间去琢磨一小块碳纤维应该长成什么样子。</p><p>多有意思啊。</p><p>我大概永远都很难拒绝这种事情。</p></article><figure class="roll bull"><div class="slide"><img alt="Max Verstappen　/　奥地利站 · 2023" loading="lazy" src="149.jpg"/><figcaption>Max Verstappen　/　奥地利站 · 2023</figcaption></div><div class="slide" hidden=""><img alt="Yuki Tsunoda　/　日本站 · 2025" loading="lazy" src="151.jpg"/><figcaption>Yuki Tsunoda　/　日本站 · 2025</figcaption></div><div class="controls"><button aria-label="上一张">←</button><span>1 / 2</span><button aria-label="下一张">→</button></div></figure></div><figure id="wind"><div class="rail"><span>02 / SUNDAY　风洞</span><output id="speedval">240 km/h</output></div>
+<section id="love"><h2>有些事儿，倒是一直没变。</h2>
+<div class="feature five"><button aria-label="阿根廷五号雷东多与阿森纳看台" class="art"></button><article><h3>喜欢阿森纳。</h3><p>最喜欢的足球运动员是费尔南多·雷东多。</p><p>如果你恰好也喜欢他，那我们可以省去很多初次见面的寒暄。</p><p>我就喜欢看他接球。球还没到，我已经替他着急了。等他慢悠悠地把身一转，哎，刚才围着他的那几个人呢？</p><p>对了，博格坎普停球，我也能看一晚上。</p><p>顺便说一句，我对曼联没什么偏见。</p><p>真的。</p></article></div><div class="archive fiveroll"><figure class="roll player"><div class="slide"><button aria-label="放大 Fernando Redondo　/　阿根廷 5 号 · 带球" class="still"><img alt="Fernando Redondo　/　阿根廷 5 号 · 带球" loading="lazy" src="redondo1.jpeg"/></button><figcaption>Fernando Redondo　/　阿根廷 5 号 · 带球</figcaption></div><div class="slide" hidden=""><button aria-label="放大 Fernando Redondo　/　阿根廷 · 国家队" class="still"><img alt="Fernando Redondo　/　阿根廷 · 国家队" loading="lazy" src="redondo2.jpeg"/></button><figcaption>Fernando Redondo　/　阿根廷 · 国家队</figcaption></div><div class="slide" hidden=""><button aria-label="放大 Fernando Redondo　/　皇家马德里 · 队友" class="still"><img alt="Fernando Redondo　/　皇家马德里 · 队友" loading="lazy" src="redondo3.jpeg"/></button><figcaption>Fernando Redondo　/　皇家马德里 · 队友</figcaption></div><div class="slide" hidden=""><button aria-label="放大 Fernando Redondo　/　皇家马德里 · 欧冠奖杯" class="still"><img alt="Fernando Redondo　/　皇家马德里 · 欧冠奖杯" loading="lazy" src="redondo4.jpeg"/></button><figcaption>Fernando Redondo　/　皇家马德里 · 欧冠奖杯</figcaption></div><div class="controls"><button aria-label="上一张">←</button><span>1 / 4</span><button aria-label="下一张">→</button></div></figure></div>
+<figure class="gunners"><img alt="阿森纳球迷挥动巨幅旗帜" loading="lazy" src="43.jpg"/><img alt="身穿阿森纳球衣的亨利鼓掌致意" loading="lazy" src="49.jpg"/><figcaption>Arsenal　/　看台上的红与白</figcaption><figcaption>Thierry Henry</figcaption></figure><div class="feature sunday"><button aria-label="红牛赛车，比赛日" class="art"></button><article><h3>喜欢 F1，<br/>也喜欢 NBA。</h3><p>时速两三百公里。为了快那么零点零几秒，一群人能花上一整年，琢磨一小块碳纤维到底该长成什么样。</p><p>多有意思啊。</p></article></div><div class="archive sundayroll"><figure class="roll bull"><div class="slide"><button aria-label="放大 Max Verstappen　/　奥地利站 · 2023" class="still"><img alt="Max Verstappen　/　奥地利站 · 2023" loading="lazy" src="149.jpg"/></button><figcaption>Max Verstappen　/　奥地利站 · 2023</figcaption></div><div class="slide" hidden=""><button aria-label="放大 Yuki Tsunoda　/　日本站 · 2025" class="still"><img alt="Yuki Tsunoda　/　日本站 · 2025" loading="lazy" src="151.jpg"/></button><figcaption>Yuki Tsunoda　/　日本站 · 2025</figcaption></div><div class="controls"><button aria-label="上一张">←</button><span>1 / 2</span><button aria-label="下一张">→</button></div></figure></div><figure id="wind"><div class="rail"><span>风洞</span><output id="speedval">240 km/h</output></div>
 <svg aria-label="方程式赛车侧视气流、尾流和下压力示意" id="tunnel" role="img" viewbox="0 0 1000 354">
 <defs><pattern height="40" id="grid" patternunits="userSpaceOnUse" width="40"><path d="M0 40V0H40" fill="none" stroke="#4b6884" stroke-width="1"></path></pattern>
 <lineargradient id="bodypaint" x2="0" y2="1"><stop stop-color="#3f639d"></stop><stop offset=".52" stop-color="#1c3056"></stop><stop offset="1" stop-color="#080d20"></stop></lineargradient>
@@ -41,22 +99,22 @@
 <g fill="#e1edf4" font-family="monospace" font-size="19"><text x="24" y="330">AIR →</text><text x="858" y="330">WAKE</text></g></svg>
 <div class="rail"><label for="speed">车速</label><input id="speed" max="350" min="50" step="5" type="range" value="240"/><output id="force"></output></div>
 <figcaption>拖动车速，看看尾翼后面。黄箭头表示下压力，相同设定下以 100 km/h 为基准。气流为示意，非实车数据。</figcaption></figure>
-<div id="cinema"><div class="rail"><span>03 / 私人放映室</span><button id="screen">开场 ▶</button></div><figure class="reel"><div><button aria-label="放大《四百击》" class="still"><img alt="《四百击》" loading="lazy" src="cine12.jpg"/></button><button aria-label="放大《精疲力尽》" class="still"><img alt="《精疲力尽》" loading="lazy" src="cine01.jpg"/></button></div><figcaption>法国新浪潮　/　《四百击》 1959　·　《精疲力尽》 1960</figcaption></figure><div class="pair sophie"><figure><button aria-label="放大《女大学生》" class="still"><img alt="《女大学生》" loading="lazy" src="cinep3.jpg"/></button><figcaption>苏菲·玛索　/　《女大学生》 1988</figcaption><button id="turn">翻到背面 ↗</button><div id="stub"><small>CINÉMA　/　1988</small><strong>L’Étudiante</strong>女大学生<br/>苏菲·玛索<hr/>一张票，留给想一起看的人。<br/><br/>RANG 08　 PLACE 05</div></figure><article><h3><svg aria-hidden="true" class="ic" viewbox="0 0 48 48"><path d="M6 19h36v21H6zM6 19 4 12l35-8 2 7zM11 11l6 5m6-8 6 5m-17 6-5 7m17-7-6 7m18-7-6 7M6 26h36M13 33h12"></path></svg>散场以后</h3><p>哦，还有电影。这个居然差点儿忘了写。</p><p>要是你问我，最喜欢的电影是哪一部，我大概会先问你，能不能按年代分？</p><p>华语片单算好不好？</p><p>……你看，咱俩这就已经聊起来了。</p><p>其实我更想知道，你有没有过这样的经历，坐在电影院里，看到某一个镜头，突然特别想让一个人也看看。</p><p>有时候我觉得，能和那个人一起去看，片子还可以再加半颗星。</p></article></div><figure class="reel"><div><button aria-label="放大《蓝》" class="still"><img alt="《蓝》" loading="lazy" src="cine23.jpg"/></button><button aria-label="放大《白》" class="still"><img alt="《白》" loading="lazy" src="cine30.jpg"/></button><button aria-label="放大《红》" class="still"><img alt="《红》" loading="lazy" src="cine40.jpg"/></button></div><figcaption>基耶斯洛夫斯基　/　《蓝》《白》《红》　1993 – 1994</figcaption></figure><figure class="cloud"><button aria-label="放大《云上的日子》" class="still"><img alt="《云上的日子》" loading="lazy" src="cine54.jpg"/></button><figcaption>《云上的日子》　/　米开朗基罗·安东尼奥尼、维姆·文德斯　1995</figcaption></figure></div>
+<div id="cinema"><div class="feature paris"><button aria-label="苏菲·玛索与法国新浪潮，翻到电影票背面" class="art"></button><article><h3>哦，还有电影。</h3><p>这个居然差点儿忘了写。</p><p>要是你问我，最喜欢的电影是哪一部，我大概会先问你，能不能按年代分？</p><p>华语片单算好不好？</p><p>哎，等一下。刚才那部我想换一下。</p><p>你有没有过这种时候？电影看着看着，突然特别想让某个人也看看这一段。</p><p>要是那个人刚好就坐在旁边，嗯……这片子我能多给半颗星。</p></article></div><div class="rail"><span>私人放映室</span><button id="screen">开场 ▶</button></div><figure class="reel"><div><button aria-label="放大《四百击》" class="still"><img alt="《四百击》" loading="lazy" src="cine12.jpg"/></button><button aria-label="放大《精疲力尽》" class="still"><img alt="《精疲力尽》" loading="lazy" src="cine01.jpg"/></button></div><figcaption>法国新浪潮　/　《四百击》 1959　·　《精疲力尽》 1960</figcaption></figure><div class="pair sophie"><figure><button aria-label="放大《女大学生》" class="still"><img alt="《女大学生》" loading="lazy" src="cinep3.jpg"/></button><figcaption>苏菲·玛索　/　《女大学生》 1988</figcaption><button id="turn">翻到背面 ↗</button><div id="stub"><small>CINÉMA　/　1988</small><strong>L’Étudiante</strong>女大学生<br/>苏菲·玛索<hr/>一张票，留给想一起看的人。<br/><br/>RANG 08　 PLACE 05</div></figure></div><figure class="reel"><div><button aria-label="放大《蓝》" class="still"><img alt="《蓝》" loading="lazy" src="cine23.jpg"/></button><button aria-label="放大《白》" class="still"><img alt="《白》" loading="lazy" src="cine30.jpg"/></button><button aria-label="放大《红》" class="still"><img alt="《红》" loading="lazy" src="cine40.jpg"/></button></div><figcaption>基耶斯洛夫斯基　/　《蓝》《白》《红》　1993 – 1994</figcaption></figure><figure class="cloud"><button aria-label="放大《云上的日子》" class="still"><img alt="《云上的日子》" loading="lazy" src="cine54.jpg"/></button><figcaption>《云上的日子》　/　米开朗基罗·安东尼奥尼、维姆·文德斯　1995</figcaption></figure></div>
 <div class="pair pilot"><figure class="p51"><img alt="云层上飞行的美国 P-51 野马战斗机" loading="lazy" src="land2.jpg"/><figcaption>North American P-51 Mustang　/　野马</figcaption></figure><article><h3><svg aria-hidden="true" class="ic" viewbox="0 0 48 48"><path d="M6 26l4-5 8-1 4-5h7l3 5 7-1 3-8h3v15l-9 2-6 4H12zM6 13v25M2 26h7M19 26h14M23 22v-6"></path></svg>军迷</h3><p>如果刚才那部电影恰好是战争片，散场以后，咱们可能还得找个地方坐坐。</p><p>有件事我特别喜欢琢磨。把地图摊开，把后来才知道的事情一件一件拿掉。哪支部队到了哪儿，哪封电报还没送到，隔壁那位到底打算干什么……</p><p>好，现在轮到你下命令了。</p><p>哎，不能翻到下一页。下一页是明天。</p></article></div>
-<div class="book"><h3><svg aria-hidden="true" class="ic" viewbox="0 0 48 48"><path d="M24 13Q15 7 5 10v28q11-3 19 3 8-6 19-3V10q-10-3-19 3v28M11 16v14m6-13v8m14-8v15m6-16v10"></path></svg>东坡先生</h3><p>小时候喜欢读《说唐》《说岳全传》，也曾经很认真地思考过，李元霸和岳云究竟谁更厉害一些。</p><p>长大以后喜欢苏东坡。</p><p>喜欢他的文章，喜欢他的诗词，也喜欢他这个人。</p><p>一个人一辈子可以做那么多事情，去那么多地方，交那么多朋友，吃那么多好吃的。即便人生有那么多不如意，依然<mark>对这个世界兴致勃勃。</mark></p><p>真好。</p><p>后来有了女儿，想了很久，给她取名字的时候，借了东坡先生的字。</p><p>是的，连名字我都没舍得自己起。</p></div></section>
-<section class="pair kid"><figure><img alt="云南梅里雪山主峰卡瓦格博" loading="lazy" src="land0.jpg"/><figcaption>云南 · 梅里雪山　/　卡瓦格博峰</figcaption></figure><article><h3><svg aria-hidden="true" class="ic" viewbox="0 0 48 48"><path d="M24 3v42M6 14l36 20M6 34l36-20M18 7l6 6 6-6M18 41l6-6 6 6M6 21l9-2-2-9m22 28-2-9 9-2M6 27l9 2-2 9m22-28-2 9 9 2"></path></svg>我家还有一位小朋友</h3><p>后来，她来到了我的世界。</p><p>从那以后，我的人生里多了许多原本不在计划之内的事情。</p><p>比如重新学习小学数学，研究小学生应该读些什么书，弄清楚儿童滑雪板究竟能不能斜着放进一辆 N-BOX 的后备箱，以及每年十二月，偷偷和圣诞老人取得联系。</p><p>我有时候会想，等她长大了，我们可以一起去很多地方。</p><p>去昆明吃过桥米线，去伦敦看一场阿森纳的比赛，去看看书里读到过的那些山山水水。</p><p>当然，她也可能有自己的安排。</p><p>那我就自己去。</p><p>（笑）</p><p>我希望她将来能读很多书，见很多人，有自己的判断，也有一颗足够宽广的心。</p><p>至于她将来要成为什么样的人，这个问题，我倒不是特别着急。</p><p>毕竟她爸爸到现在也还没完全想好。</p></article></section>
-<section id="life"><div class="label">03　/　BY THE WAY</div><h2>一些零零碎碎的小事</h2><ul>
+<div class="book"><h3><svg aria-hidden="true" class="ic" viewbox="0 0 48 48"><path d="M24 13Q15 7 5 10v28q11-3 19 3 8-6 19-3V10q-10-3-19 3v28M11 16v14m6-13v8m14-8v15m6-16v10"></path></svg>东坡先生</h3><p>小时候喜欢读《说唐》《说岳全传》，也曾经很认真地思考过，李元霸和岳云究竟谁更厉害一些。</p><p>长大以后喜欢苏东坡。</p><p>我有时候想，要是能跟苏东坡吃顿饭就好了。</p><p>有一肚子的话想问他。真坐到一桌，估计先问一句，这个怎么做的呀？</p><p>我挺佩服他。换了我，日子过成他那样，还能不能对那么多事儿都兴致勃勃？我还真不敢说。</p><p>后来给女儿起名字，想来想去，借了东坡先生的字。</p><p>我这人吧，喜欢谁，多少有点儿藏不住。</p></div></section>
+<section class="pair kid"><figure><img alt="云南梅里雪山主峰卡瓦格博" loading="lazy" src="land0.jpg"/><figcaption>云南 · 梅里雪山　/　卡瓦格博峰</figcaption></figure><article><h3><svg aria-hidden="true" class="ic" viewbox="0 0 48 48"><path d="M24 3v42M6 14l36 20M6 34l36-20M18 7l6 6 6-6M18 41l6-6 6 6M6 21l9-2-2-9m22 28-2-9 9-2M6 27l9 2-2 9m22-28-2 9 9 2"></path></svg>我家还有一位小朋友</h3><p>有了女儿以后，我又开始做小学数学题了。</p><p>前阵子还算了算，N-BOX 的后备箱，斜着量，能不能有一米四？她的滑雪板得搁进去呀。实在不行，把包拆了呢？</p><p>到了十二月，还得背着她，偷偷跟圣诞老人联系。</p><p>我连以后跟她去哪儿玩儿都想好了。回昆明吃过桥米线，去伦敦看一场阿森纳的比赛。</p><p>当然了，以上还没征求过她本人的意见。</p><p>她要是不去呢？米线我可以等她。球票要是买着了，我可就先去了啊～</p><p>我希望她多读点儿书，多见见人，心胸开阔点儿。别人说什么，哪怕是她爸说的，也自己琢磨琢磨。</p><p>至于她长大了想干什么，慢慢想呗。</p><p>毕竟她爸爸到现在也还没完全想好。</p></article></section>
+<section id="life"><h2>一些零零碎碎的小事</h2><ul>
 <li>不抽烟，不喝酒。倒也并没有因此省下多少钱。</li>
 <li>会说中文、日语和英语。三种语言都有各自说不明白的时候。</li>
-<li>喜欢唱歌。周传雄的《黄昏》可以放心交给我。张信哲的歌，请提前一天通知。</li>
+<li>喜欢唱歌。周传雄的《黄昏》可以放心交给我。《忠孝东路走九遍》降一个调。张信哲的《不要对他说》嘛……你先唱，我跟着你。</li>
 <li>对漂亮的建筑、机械、设计，以及一切比例恰到好处的东西缺乏抵抗力。</li>
 <li>很喜欢和人聊天。尤其喜欢遇到一个在某件事情上比我懂得多得多，又恰好愿意讲给我听的人。</li>
-<li>对于自己不懂的事情，通常很有兴趣。对于自己稍微懂了一点儿的事情，通常很有表达欲。</li>
+<li>不懂的事儿，我爱问。稍微懂一点儿了，就麻烦了，我还爱讲。</li>
 <li>喜欢问为什么。有时候已经知道答案了，也想听听你怎么说。</li>
-<li>有一只叫来福的 AI。偶尔会跟它吵架。它脾气很好，这一点对它很有利。</li></ul><details class="game"><summary>来福，咱俩再玩一局？</summary><p>我想一个人，来福有二十次提问的机会。我只许回答「是」或「不是」。</p><blockquote>哦哟！可以可以<br/>可惜<br/>不是<br/>还有两问</blockquote><p>后来它在最后一问猜中了。</p><p>哈哈哈哈哈，对了～压哨绝杀呀！厉害厉害</p></details></section>
-<section class="solo" id="future"><article><h3><svg aria-hidden="true" class="ic" viewbox="0 0 48 48"><path d="M6 27 39 5l4 4-23 32-3-12zM17 29 40 7M6 38l5-5M11 44l5-5"></path></svg>最近在想些什么</h3><p>想自己做一些东西。</p><p>这些年，在大学、汽车公司、科技公司和咨询公司，见过很多不同的人，也有幸参与过一些挺有意思的事情。</p><p>慢慢地，开始有些贪心了。</p><p>想从一个很小的念头开始，亲手把它一点一点做成一个真正存在的东西。有人愿意用它，有人因为它，生活变得稍微好了一点儿。</p><p>当然，也想挣很多钱。</p><p>这个就不另外写一段解释了。</p></article></section>
-<section class="end"><h2>最后</h2><p>以前总觉得，到了四十岁，应该已经是个很像样的大人了。</p><p>如今终于有机会近距离观察一个四十岁的男人，发现事情好像跟小时候想象的不太一样。</p><p>不过也好。</p><p>我还有很多地方没去过，很多书没读过，很多事情没弄明白，还有好几个颇为得意、暂时不方便告诉你的主意。</p><p><button id="last">日子还长着呢。<span>✧</span></button></p><p><b>周嶠楓</b><br/>东京，2026 年冬</p><blockquote>P.S. 如果你是为了确认我究竟是个什么样的人才点进来的，建议还是见一面。毕竟这整篇都是我自己写的，难免有所美化。</blockquote></section></main>
-<footer><a href="#top">回到开头 ↑</a><details><summary>照片来源及授权</summary><p>雷东多与 Civic Type R 相册 · 个人选图，原图水印保留。</p><a href="https://commons.wikimedia.org/wiki/File:Arsenal_Flag_%287100433493%29.jpg">Arsenal Flag · Ronnie Macdonald</a> — <a href="https://creativecommons.org/licenses/by/2.0/">CC BY/2.0</a><br/><a href="https://commons.wikimedia.org/wiki/File:Thierry_Henry_applauding_2012.jpg">Henry · wonker</a> — <a href="https://creativecommons.org/licenses/by/2.0/">CC BY/2.0</a><br/><a href="https://commons.wikimedia.org/wiki/File:FIA_F1_Austria_2023_Nr._1_%281%29.jpg">Verstappen · Lukas Raich</a> — <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA/4.0</a><br/><a href="https://commons.wikimedia.org/wiki/File:2025_Japan_GP_-_Red_Bull_-_Yuki_Tsunoda_-_Qualifying.jpg">Tsunoda · Liauzh</a> — <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA/4.0</a><br/><a href="https://commons.wikimedia.org/wiki/File:Roppongi_Hills_and_Azabudai_Hills_and_Tokyo_Tower_seen_from_Shibuya_Stream.jpg">六本木ヒルズと東京タワー · Syced · CC0</a><br/><a href="https://commons.wikimedia.org/wiki/File:%E5%8D%A1%E7%93%A6%E6%A0%BC%E5%8D%9A%E5%B3%B0_-_2025-05-10_IMG_3511.jpg">卡瓦格博峰 · 瑞丽江的河水</a> <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a><br/><a href="https://commons.wikimedia.org/wiki/File:P-51-361.jpg">P-51 · USAAF / 361st FG Association · Public domain</a><br/>照片经过压缩，部分画面按版面裁切。<a href="https://img.festival-cannes.com/eyJidWNrZXQiOiJtZWRpYSIsImtleSI6InVwbG9hZHNcLzIwMjNcLzAzXC8xMDc1NjYtc2NhbGVkLmpwZyIsImVkaXRzIjp7InJlc2l6ZSI6eyJ3aWR0aCI6MTM2MCwiZml0IjoiY292ZXIifX19">《精疲力尽》图源</a>　<a href="https://static.tildacdn.com/tild3639-6266-4738-b135-663332376665/noroot.png">《四百击》图源</a>　<a href="https://substackcdn.com/image/fetch/%24s_%21K91Z%21%2Cf_auto%2Cq_auto%3Agood%2Cfl_progressive%3Asteep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F74e8158a-ee0b-4dac-a896-e9673622fc31_1280x720.png">《蓝》图源</a>　<a href="https://images.squarespace-cdn.com/content/v1/573aa03107eaa0aeb80c9320/1473505773463-C3M1TK5K8FZFOPAS1WK8/Trois%2Bcouleurs%2BBlanc%2B4%2BCopyright%2BDR-MK2.jpg?format=2500w">《白》图源</a>　<a href="https://static.independent.co.uk/2023/03/29/10/shutterstock_editorial_390919hx.jpg?crop=1200%3A800&amp;height=800&amp;width=1200">《红》图源</a>　<a href="https://wimwendersstiftung.de/media/BTC01cWWS.jpg">《云上的日子》图源</a>　<a href="https://m.media-amazon.com/images/M/MV5BNzMxMDU2MjE5Ml5BMl5BanBnXkFtZTcwMjgxMjkxMQ%40%40._V1_FMjpg_UX1000_.jpg">《女大学生》图源</a>　<br/><a href="https://commons.wikimedia.org/wiki/File:Tokyo_Tower_2023.jpg">Tokyo · Akonnchiroll</a> <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA/4.0</a><br/><a href="https://commons.wikimedia.org/wiki/File:View_from_33rd_floor_of_Azabudai_Hills_JP_Tower_9.jpg">Tokyo · Syced</a> CC0<br/><a href="https://commons.wikimedia.org/wiki/File:Tokyo_Tower_at_night_%281%29.jpg">Tokyo · Melv_L - MACASR</a> <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA/2.0</a><br/><a href="https://commons.wikimedia.org/wiki/File:Tokyo_Tower%2C_Minato_City.jpg">Tokyo · David Kernan</a> <a href="https://creativecommons.org/licenses/by/4.0/">CC BY/4.0</a><br/>东京天气 · <a href="https://open-meteo.com/">Open-Meteo</a>　照片按时段展示，非实时影像。</details></footer><dialog id="summit"><button id="home"><canvas id="night"></canvas><span>其实，还有好多事情没来得及告诉你。<small>再点一下，回到开头 ↑</small></span></button></dialog><dialog><form method="dialog"><button aria-label="关闭大图">关闭 ×</button></form><img alt="" src="cinep3.jpg"/><p></p><div class="filmNav"><button aria-label="上一张" id="prevFilm">←</button><em></em><button aria-label="下一张" id="nextFilm">→</button></div></dialog><style>.roll .still,.roll img,dialog img{touch-action:pan-y pinch-zoom;-webkit-user-select:none;user-select:none}.slide{overflow:hidden}dialog p{font-size:14px;line-height:1.45}dialog{overflow-x:hidden}dialog img{margin:auto;max-height:68dvh}</style><script>const zoom=document.querySelector('dialog:not(#summit)'),photo=zoom.querySelector('img'),legend=zoom.querySelector('p');
+<li>我的 AI 叫来福。我俩偶尔也吵架。它脾气挺好的，这一点对它很有利。</li></ul><details class="game"><summary>来福，咱俩再玩一局？</summary><p>我想一个人，来福有二十次提问的机会。我只许回答「是」或「不是」。</p><blockquote>哦哟！可以可以<br/>可惜<br/>不是<br/>还有两问</blockquote><p>后来它在最后一问猜中了。</p><p>哈哈哈哈哈，对了～压哨绝杀呀！厉害厉害</p></details></section>
+<section class="solo" id="future"><article><h3><svg aria-hidden="true" class="ic" viewbox="0 0 48 48"><path d="M6 27 39 5l4 4-23 32-3-12zM17 29 40 7M6 38l5-5M11 44l5-5"></path></svg>最近在想些什么</h3><p>最近老想自己做点儿东西。</p><p>以前一个主意冒出来，我会想，这事儿能做吗？</p><p>现在我比较好奇，假如我真把它做出来了，你用了一回，第二天还会不会自己想起来再用一次？</p><p>第二天我可不提醒你啊。</p><p>当然，也想挣很多钱。</p><p>这个倒是想得挺明白的。</p></article></section>
+<section class="end"><h2>最后</h2><p>以前总觉得，到了四十岁，应该已经是个很像样的大人了。</p><p>现在有机会天天近距离观察一个四十来岁的男人了。嗯……小时候想得挺好。</p><p>不过也好。</p><p>我还有很多地方没去过，很多书没读过，很多事情没弄明白，还有好几个颇为得意、暂时不方便告诉你的主意。</p><p><button id="last">日子还长着呢。<span>✧</span></button></p><p><b>周嶠楓</b><br/>东京，2026 年冬</p><blockquote>P.S. 想知道我到底是个什么样的人，还是见一面吧。照片是我挑的，写哪几件事儿也是我挑的。</blockquote></section></main>
+<footer><a href="#top">回到开头 ↑</a><details><summary>照片来源及授权</summary>章节海报为 AI 辅助设计的拼贴效果，原始照片见各相册。<p>雷东多与 Civic Type R 相册 · 个人选图，原图水印保留。</p><a href="https://commons.wikimedia.org/wiki/File:Arsenal_Flag_%287100433493%29.jpg">Arsenal Flag · Ronnie Macdonald</a> — <a href="https://creativecommons.org/licenses/by/2.0/">CC BY/2.0</a><br/><a href="https://commons.wikimedia.org/wiki/File:Thierry_Henry_applauding_2012.jpg">Henry · wonker</a> — <a href="https://creativecommons.org/licenses/by/2.0/">CC BY/2.0</a><br/><a href="https://commons.wikimedia.org/wiki/File:FIA_F1_Austria_2023_Nr._1_%281%29.jpg">Verstappen · Lukas Raich</a> — <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA/4.0</a><br/><a href="https://commons.wikimedia.org/wiki/File:2025_Japan_GP_-_Red_Bull_-_Yuki_Tsunoda_-_Qualifying.jpg">Tsunoda · Liauzh</a> — <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA/4.0</a><br/><a href="https://commons.wikimedia.org/wiki/File:Roppongi_Hills_and_Azabudai_Hills_and_Tokyo_Tower_seen_from_Shibuya_Stream.jpg">六本木ヒルズと東京タワー · Syced · CC0</a><br/><a href="https://commons.wikimedia.org/wiki/File:%E5%8D%A1%E7%93%A6%E6%A0%BC%E5%8D%9A%E5%B3%B0_-_2025-05-10_IMG_3511.jpg">卡瓦格博峰 · 瑞丽江的河水</a> <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a><br/><a href="https://commons.wikimedia.org/wiki/File:P-51-361.jpg">P-51 · USAAF / 361st FG Association · Public domain</a><br/>照片经过压缩，部分画面按版面裁切。<a href="https://img.festival-cannes.com/eyJidWNrZXQiOiJtZWRpYSIsImtleSI6InVwbG9hZHNcLzIwMjNcLzAzXC8xMDc1NjYtc2NhbGVkLmpwZyIsImVkaXRzIjp7InJlc2l6ZSI6eyJ3aWR0aCI6MTM2MCwiZml0IjoiY292ZXIifX19">《精疲力尽》图源</a>　<a href="https://static.tildacdn.com/tild3639-6266-4738-b135-663332376665/noroot.png">《四百击》图源</a>　<a href="https://substackcdn.com/image/fetch/%24s_%21K91Z%21%2Cf_auto%2Cq_auto%3Agood%2Cfl_progressive%3Asteep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F74e8158a-ee0b-4dac-a896-e9673622fc31_1280x720.png">《蓝》图源</a>　<a href="https://images.squarespace-cdn.com/content/v1/573aa03107eaa0aeb80c9320/1473505773463-C3M1TK5K8FZFOPAS1WK8/Trois%2Bcouleurs%2BBlanc%2B4%2BCopyright%2BDR-MK2.jpg?format=2500w">《白》图源</a>　<a href="https://static.independent.co.uk/2023/03/29/10/shutterstock_editorial_390919hx.jpg?crop=1200%3A800&amp;height=800&amp;width=1200">《红》图源</a>　<a href="https://wimwendersstiftung.de/media/BTC01cWWS.jpg">《云上的日子》图源</a>　<a href="https://m.media-amazon.com/images/M/MV5BNzMxMDU2MjE5Ml5BMl5BanBnXkFtZTcwMjgxMjkxMQ%40%40._V1_FMjpg_UX1000_.jpg">《女大学生》图源</a>　<br/><a href="https://commons.wikimedia.org/wiki/File:Tokyo_Tower_2023.jpg">Tokyo · Akonnchiroll</a> <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA/4.0</a><br/><a href="https://commons.wikimedia.org/wiki/File:View_from_33rd_floor_of_Azabudai_Hills_JP_Tower_9.jpg">Tokyo · Syced</a> CC0<br/><a href="https://commons.wikimedia.org/wiki/File:Tokyo_Tower_at_night_%281%29.jpg">Tokyo · Melv_L - MACASR</a> <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA/2.0</a><br/><a href="https://commons.wikimedia.org/wiki/File:Tokyo_Tower%2C_Minato_City.jpg">Tokyo · David Kernan</a> <a href="https://creativecommons.org/licenses/by/4.0/">CC BY/4.0</a><br/>东京天气 · <a href="https://open-meteo.com/">Open-Meteo</a>　照片按时段展示，非实时影像。</details></footer><dialog id="summit"><button id="home"><canvas id="night"></canvas><span>其实，还有好多事情没来得及告诉你。<small>再点一下，回到开头 ↑</small></span></button></dialog><dialog><form method="dialog"><button aria-label="关闭大图">关闭 ×</button></form><img alt="" src="cinep3.jpg"/><p></p><div class="filmNav"><button aria-label="上一张" id="prevFilm">←</button><em></em><button aria-label="下一张" id="nextFilm">→</button></div></dialog><style>.roll .still,.roll img,dialog img{touch-action:pan-y pinch-zoom;-webkit-user-select:none;user-select:none}.slide{overflow:hidden}dialog p{font-size:14px;line-height:1.45}dialog{overflow-x:hidden}dialog img{margin:auto;max-height:68dvh}</style><script>const zoom=document.querySelector('dialog:not(#summit)'),photo=zoom.querySelector('img'),legend=zoom.querySelector('p');
 const motion=matchMedia('(prefers-reduced-motion: reduce)');
 const galleries=new Map();
 let current=[],position=0,origin=null;
@@ -112,4 +170,189 @@ document.querySelectorAll('.still').forEach(b=>b.onclick=()=>{
 swipe(zoom,render);
 zoom.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();render(e.key==='ArrowLeft'?-1:1)}});
 zoom.onclick=e=>{if(e.target===zoom)zoom.close()};
-</script><script src="winter.js"></script></body></html>
+</script><script>const $=q=>document.querySelector(q),all=q=>[...document.querySelectorAll(q)],clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),rnd=Math.random;
+let paused=motion.matches;
+function quiet(){document.documentElement.classList.toggle('paused',paused);$('#quiet').textContent=paused?'开启动效':'暂停动效';$('#quiet').setAttribute('aria-pressed',paused);if(paused)document.body.classList.remove('dark')}
+quiet();$('#quiet').onclick=()=>{paused=!paused;quiet();shade()};
+const jobs=[];
+function loop(el,f,rate=30){
+ const j={el,f,dt:1000/rate,t:0,on:false};jobs.push(j);
+ new IntersectionObserver(([e])=>{j.on=e.isIntersecting;j.t=0}).observe(el)
+}
+function frame(t){for(const j of jobs)if(j.on&&(!j.t||t-j.t>=j.dt-.6)){j.f(t,Math.min(50,t-j.t||16));j.t=t}requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+const views=[[0,70,'夜更けの東京'],[300,48,'早朝の東京'],[480,60,'麻布台からの東京タワー'],[930,'','六本木ヒルズと東京タワー'],[1080,67,'東京タワー、点灯。'],[1380,70,'夜更けの東京']];
+let actual=true,lastView=-1,wet=0;
+function timeNow(){
+ const tok=new Date(Date.now()+32400000);
+ return tok.getUTCHours()*60+tok.getUTCMinutes()
+}
+function timeView(){
+ const bar=$('#hours'),m=actual?timeNow():+bar.value;
+ bar.value=m;let [_,n,label]=views.filter(v=>v[0]<=m).pop();
+ $('#clock').textContent=[Math.floor(m/60),m%60].map(v=>String(v).padStart(2,'0')).join(':');
+ bar.setAttribute('aria-valuetext',$('#clock').textContent);$('#live').textContent=actual?'● 现在':'回到现在';
+ $('#meteo').hidden=!actual;
+ if(n!==lastView){
+ lastView=n;let p=new Image(),a=$('#scene');p.onload=()=>{if(n!==lastView)return;a.src=p.src;a.alt=label;$('#caption').textContent=label;
+ if(!paused)a.animate([{opacity:.45},{opacity:1}],{duration:550})};p.src=n?'tokyo'+n+'.jpg':'landtokyo.jpg'
+ }
+}
+$('#hours').oninput=()=>{actual=false;$('#city').classList.add('browse');timeView()};$('#live').onclick=()=>{actual=true;timeView()};timeView();setInterval(()=>actual&&timeView(),15000);
+async function weather(){try{
+ const r=await fetch('https://api.open-meteo.com/v1/forecast?latitude=35.66&longitude=139.73&current=temperature_2m,weather_code,precipitation',{referrerPolicy:'no-referrer',signal:AbortSignal.timeout(7000)});
+ const {current:c}=await r.json();if(!c||!Number.isFinite(c.temperature_2m))throw Error();
+ let code=c.weather_code;wet=c.precipitation>0||code>=51?([71,73,75,77,85,86].includes(code)?2:1):0;
+ $('#meteo').textContent=Math.round(c.temperature_2m)+'°C · '+(wet===2?'雪':wet?'雨':code<=1?'晴':code<=3?'多云':'雾')+' ↗'
+}catch{wet=0;$('#meteo').textContent=''}}
+weather();setInterval(weather,900000);
+let rc=$('#rain'),rain=rc.getContext('2d'),drops=Array.from({length:75},()=>[rnd()*600,rnd()*600,1+rnd()*3]);rc.width=rc.height=600;
+loop(rc,()=>{rain.clearRect(0,0,600,600);if(!wet||!actual||paused)return;rain.strokeStyle='#ffffff8c';rain.fillStyle='#ffffffba';for(let a of drops){let [x,y,z]=a;a[1]=(y+z*(wet===1?3:.48))%600;rain.beginPath();if(wet===1){rain.moveTo(x,y);rain.lineTo(x-1,y+4*z);rain.stroke()}else{rain.arc(x,y,z/2,0,7);rain.fill()}}},22);
+let pets=0,sleepTimer,eyes=[],dogs=[$('.cover .dog')];
+for(let selector of ['.gunners','.kid figure']){
+ const box=$(selector);box.classList.add('peek');let dog=dogs[0].cloneNode(true);box.append(dog);dogs.push(dog)
+}
+function wake(){for(const dog of dogs)dog.classList.remove('sleep');clearTimeout(sleepTimer);sleepTimer=setTimeout(()=>{if(!paused)for(const dog of dogs)dog.classList.add('sleep')},17000)}
+dogs.forEach(d=>{
+ d.onclick=()=>{wake();let bubble=d.querySelector('.speech');pets++;
+ if(!paused)d.animate([{transform:'rotate(-14deg)'},{transform:'rotate(13deg)'},{transform:'rotate(-6deg)'},{transform:'rotate(6deg)'}],{duration:550});
+ bubble.textContent=['你好。我是来福。','再摸一下，我告诉你个秘密。','他让我改了好几版，最后说我 AI 感太重。','二十问最后一题，是我赢的。','嘘，电影要开场了。','他唱《忠孝东路走九遍》，得降一个调。'][((pets-1)%6)];clearTimeout(d.timer);d.timer=setTimeout(()=>bubble.textContent='',4300)};
+ eyes.push([d,[...d.querySelectorAll('ellipse')]])
+});
+wake();addEventListener('pointermove',e=>{if(paused)return;wake();for(let [d,parts] of eyes){const b=d.getBoundingClientRect();if(b.bottom<0||b.top>innerHeight)continue;let x=e.clientX-b.left-b.width/2,y=e.clientY-b.top-b.height/2,k=6/Math.max(80,Math.hypot(x,y));for(let eye of parts)eye.setAttribute('transform','translate('+x*k+' '+y*k+')')}},{passive:true});
+function shade(){const b=$('#cinema').getBoundingClientRect();document.body.classList.toggle('dark',!paused&&b.top<innerHeight*.52&&b.bottom>innerHeight*.48)}
+addEventListener('scroll',shade,{passive:true});shade();
+const reviews=[
+ '逃出教室以后，海居然也有尽头。',
+ '巴黎那么大，偏偏想跟这两个人再走一条街。',
+ '你问我她考得怎么样？哎呀，我光顾着看她了。',
+ '把门关上，音乐还是会进来。',
+ '这三部里，最让我想跟人争论的一部。',
+ '有的人住得那么近，非得绕这么远才碰上。',
+ '散场以后，想在陌生的城里走一会儿。'
+];
+const grain=document.createElement('canvas');grain.id='grain';grain.width=190;grain.height=125;zoom.append(grain);
+const gc=grain.getContext('2d'),noise=gc.createImageData(190,125);
+loop(grain,()=>{if(paused||!zoom.classList.contains('projector'))return;let data=new Uint32Array(noise.data.buffer);for(let i=0;i<data.length;i++)data[i]=0xff000000+(rnd()*256|0)*65793;gc.putImageData(noise,0,0)},12);
+function filmFrame(im,d){
+ zoom.classList.toggle('projector',!origin);grain.hidden=!!origin||paused;$('.filmNav em').textContent=origin?'':reviews[position];
+ if(!origin&&!paused&&d)photo.animate([{transform:'translateY(-7%)',opacity:.2},{transform:'translateY(1%)',opacity:1},{transform:'none'}],{duration:380})
+}
+$('#prevFilm').onclick=()=>render(-1);$('#nextFilm').onclick=()=>render(1);
+$('#screen').onclick=()=>$('#cinema .still').click();
+function flip(){let on=$('.sophie figure').classList.toggle('turned');$('#turn').textContent=on?'回到海报 ↶':'翻到背面 ↗';$('.sophie .still').inert=on}
+$('#turn').onclick=flip;$('#stub').onclick=flip;
+const svg=$('#tunnel'),trace=$('#traces'),velocity=$('#speed'),force=$('#force');
+let lines=[],v=240;
+for(let i=0;i<36;i++){
+ let line=document.createElementNS(svg.namespaceURI,'path');
+ line.setAttribute('fill','none');line.setAttribute('stroke',i<10?'#78badc':i%4?'#70def4':'#ffe19c');
+ line.setAttribute('stroke-width',i%3?1.55:2.2);line.setAttribute('opacity',.48+rnd()*.48);line.setAttribute('stroke-dasharray',(19+rnd()*53)+' '+(14+rnd()*23));trace.append(line);lines.push(line)
+}
+function changeSpeed(){v=+velocity.value;$('#speedval').textContent=v+' km/h';force.textContent='下压力 × '+(v*v/10000).toFixed(2);$('#load').setAttribute('transform','translate(0 '+(1-v/350)*12+')');$('#load').style.opacity=.25+.75*v/350;
+ all('#load path').forEach((p,i)=>p.setAttribute('transform','translate('+(i?706:160)+','+(i?131:237)+') scale(1,'+(.28+1.6*(v/350)**2)+')'));stream(0)}
+function stream(t){
+ const k=v/350;
+ lines.forEach((p,i)=>{
+ let frac=i/31,y=15+i*7.4,yr=143+frac*67;
+ let path=i>31?'M0 '+y+' Q102 '+y+' 114 '+(287+i-32)+' L700 '+(286+i-32)+' Q830 '+(282+i-32)+' 1000 '+(242+(i-32)*11):
+ 'M0 '+y+' C120 '+y+' 144 '+(y-36*frac)+' 232 '+(y-76*frac)+' S327 '+(y-69*frac)+' 424 '+(y-92*frac)+' S560 '+(y-60*frac)+' 683 '+(y-114*frac)+' Q724 '+(y-122*frac)+' 750 '+(y-84*frac);
+ if(i<=31)for(let x=760;x<=1010;x+=10){
+ let a=(x-750)/260,swirl=Math.sin(a*11-t*.006+frac*5)*k*23*a+Math.sin(t*.004-a*16+i*.25)*a*9*k;
+ path+='L'+x+' '+(y-84*frac+frac*a*52+swirl).toFixed(1)
+ }
+ p.setAttribute('d',path);p.style.strokeDashoffset=-t*(.09+k*.41)*(1+i/100)
+ });
+ all('#tunnel use').forEach(w=>w.setAttribute('transform','rotate('+-t*v*.002+')'))
+}
+velocity.oninput=changeSpeed;changeSpeed();let windTime=0;loop(svg,(_,dt)=>{if(!paused)stream(windTime+=dt)},25);
+function welding(){
+ const c=$('#heat'),g=c.getContext('2d'),w=300,h=innerWidth<850?180:114,l=w*h;
+ c.width=w*3;c.height=h*3;g.scale(3,3);
+ let a=new Float32Array(l),b=new Float32Array(l),melt=new Float32Array(l),base=new Float32Array(l);
+ const raster=document.createElement('canvas');raster.width=w;raster.height=h;
+ const p=raster.getContext('2d'),img=p.createImageData(w,h),pix=img.data;
+ let active=false,demo=false,moved=false,px=0,py=0,life=0,sparks=[],time=0;
+ for(let y=0;y<h;y++){let row=rnd()*7;for(let x=0;x<w;x++)base[y*w+x]=40+row+6*rnd()+11*Math.cos(x*.025+y*.013)-14*(Math.abs(y-h/2)<1)}
+ function source(x,y,amp){
+  for(let j=Math.max(2,y-9|0);j<Math.min(h-2,y+10);j++)for(let i=Math.max(2,x-9|0);i<Math.min(w-2,x+10);i++){
+   let z=j*w+i;a[z]=Math.min(2.6,a[z]+amp*Math.exp(-((i-x)**2+(j-y)**2)/21))
+  }
+ }
+ function point(x,y){
+  x=clamp(x,6,w-6);y=clamp(y,6,h-6);
+  let n=moved?Math.max(1,Math.ceil(Math.hypot(x-px,y-py)/2)):1;
+  for(let i=1;i<=n;i++)source(px+(x-px)*i/n,py+(y-py)*i/n,1.32);
+  px=x;py=y;moved=true;life=190
+ }
+ function step(){
+  for(let j=w+1;j<l-w-1;j++){
+   const u=a[j];b[j]=u*.985+.15*(a[j-1]+a[j+1]+a[j-w]+a[j+w]-4*u);
+   if(u>.85)melt[j]=Math.max(melt[j],u);
+  }let tmp=a;a=b;b=tmp
+ }
+ function draw(){
+  for(let j=0;j<l;j++){
+   let z=j*4,u=a[j],k=melt[j],f=base[j]+(k?26+k*18+(melt[j-1]-melt[j+1])*11+Math.sin(k*12)*7:0);
+   pix[z]=f+Math.min(240,u*274)+Math.min(50,u*63);pix[z+1]=f+4+u*36+Math.max(0,u-.55)*122;pix[z+2]=f+9+Math.sin(Math.min(1,u*2)*3.14)*27+Math.max(0,u-1.06)*213;pix[z+3]=255
+  }
+  p.putImageData(img,0,0);g.drawImage(raster,0,0);
+  if(active||demo){
+   if(!paused){
+    g.strokeStyle='#ce5922';g.lineWidth=.42;
+    for(let n=0;n<8;n++){let angle=n*.785+time/145;g.beginPath();g.arc(px,py,3+n*.58,angle,angle+.8);g.stroke()}
+    for(let i=0;i<3;i++)sparks.push([px,py,rnd()*6-3,-rnd()*3-.4,9+rnd()*15])
+   }
+   let light=g.createRadialGradient(px,py,0,px,py,20);light.addColorStop(0,'#fff');light.addColorStop(.18,'#ffe8b4bb');light.addColorStop(1,'#ff702000');g.fillStyle=light;g.fillRect(px-20,py-20,40,40)
+  }
+  if(!paused)for(let s of sparks){g.beginPath();g.moveTo(s[0],s[1]);s[0]+=s[2];s[1]+=s[3];s[3]+=.16;g.lineTo(s[0],s[1]);g.strokeStyle='rgba(255,202,119,'+s[4]/24+')';g.stroke();s[4]--}
+  sparks=sparks.filter(s=>s[4]>0)
+ }
+ function clear(){moved=active=demo=false;sparks=[];a.fill(0);b.fill(0);melt.fill(0);life=0;draw();$('#tip').hidden=false}
+ function aim(e){let rect=c.getBoundingClientRect();point((e.clientX-rect.left)*w/rect.width,(e.clientY-rect.top)*h/rect.height)}
+ c.onpointerdown=e=>{if(!e.isPrimary)return;moved=demo=false;active=true;$('#tip').hidden=true;c.setPointerCapture(e.pointerId);aim(e)};
+ c.onpointermove=e=>{if(active&&e.isPrimary)aim(e)};c.onlostpointercapture=c.onpointercancel=c.onpointerup=e=>{if(e.isPrimary)active=moved=false};
+ $('#wipe').onclick=clear;
+ function write(t){let r=h*.32;if(t<1){let f=t*Math.PI*2;point(150+r*.86*Math.cos(f),h*.48+r*Math.sin(f))}else point(150+r*(.24+(t-1)*2.4),h*.48+r*(.44+(t-1)*2.45))}
+ $('#demo').onclick=()=>{clear();$('#tip').hidden=true;if(paused){for(let i=0;i<137;i++)write(i/100);for(let i=0;i<140;i++)step();draw()}else{demo=true;time=0}};
+ clear();
+ loop(c,(_,dt)=>{if(!active&&!life&&!demo)return;time+=dt;if(demo){write(time/1950);if(time>=2650){demo=moved=false}}
+ if(active||demo){source(px,py,.85);life=190}else life--;
+ step();step();draw()},30)
+}
+welding();
+const ending=$('#summit'),home=$('#home'),sky=$('#night'),ctx=sky.getContext('2d');
+let stars=Array.from({length:560},()=>[rnd(),rnd()*.78,.18+rnd()*1.24,rnd()*7]),peak=new Image(),nightStart=0;
+peak.src='land0.jpg';
+function paintNight(t){
+ let w=sky.width,h=sky.height,k=paused?1:clamp((t-nightStart)/4800),e=k*k*(3-2*k);
+ let grad=ctx.createLinearGradient(0,0,0,h);
+ grad.addColorStop(0,'#020617');grad.addColorStop(.6,'#142444');grad.addColorStop(1,'#aa8274');
+ ctx.fillStyle=grad;ctx.fillRect(0,0,w,h);
+ if(peak.naturalWidth){
+ let scale=Math.max(w/peak.width,h*.64/peak.height),iw=peak.width*scale,ih=peak.height*scale,top=h-ih;
+ ctx.globalAlpha=.98-e*.69;ctx.drawImage(peak,(w-iw)/2,top,iw,ih);ctx.globalAlpha=1;
+ const fade=ctx.createLinearGradient(0,top,0,top+ih*.32);fade.addColorStop(0,'#071227');fade.addColorStop(1,'#07122700');
+ ctx.fillStyle=fade;ctx.fillRect(0,0,w,Math.max(0,top+ih*.32));
+ ctx.fillStyle='rgba(5,12,35,'+e*.32+')';ctx.fillRect(0,0,w,h);
+ for(let [x,y,r,f] of stars){if(y*h>top+ih*.25+Math.abs(x-.52)*iw*.18)continue;
+ ctx.globalAlpha=clamp((e-.15)*1.25)*(.67+.3*Math.sin((paused?0:t)/900+f));ctx.fillStyle='#fff7dc';ctx.beginPath();ctx.arc(x*w,y*h,r*Math.max(1,w/1200),0,7);ctx.fill()}
+ ctx.globalAlpha=1
+ }
+ if(k>.84)home.classList.add('ready')
+}
+function fitSky(){sky.width=Math.min(1920,innerWidth*1.5);sky.height=Math.round(sky.width*innerHeight/innerWidth)}
+$('#last').onclick=()=>{nightStart=performance.now();home.classList.remove('ready');fitSky();ending.showModal();paintNight(nightStart)};
+addEventListener('resize',()=>{if(ending.open)fitSky()});
+home.onclick=()=>{ending.close();window.scrollTo({top:0,behavior:'instant'})};
+loop(sky,t=>{if(ending.open)paintNight(t)},22);
+
+for(const [k,r] of [['five','.player'],['sunday','.bull']]){
+ const el=$('.'+k+' .art'), gallery=$(r);
+ el.onclick=()=>gallery.querySelector('.slide:not([hidden]) .still').click();
+ let start;
+ el.addEventListener('touchstart',e=>start=e.touches[0],{passive:true});
+ el.addEventListener('touchend',e=>{let x=e.changedTouches[0].clientX-start.clientX,y=e.changedTouches[0].clientY-start.clientY;if(Math.abs(x)>45&&Math.abs(x)>Math.abs(y)*1.4){if(e.cancelable)e.preventDefault();gallery.querySelectorAll('.controls button')[x<0?1:0].click();gallery.scrollIntoView({block:'center'})}},{passive:false})
+}
+$('.paris .art').onclick=()=>{if(!$('.sophie figure').classList.contains('turned'))flip();$('.sophie figure').scrollIntoView({block:'center'})}
+</script></body></html>
