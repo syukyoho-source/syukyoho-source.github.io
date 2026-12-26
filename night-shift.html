@@ -1,0 +1,152 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>研究室的夜班 · Qiao</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;background:#0d1117;color:#fff4da;font:15px/1.5 system-ui,sans-serif}main{max-width:490px;margin:auto;padding:12px 16px 36px}header,nav,section,footer,aside{display:flex;align-items:center;gap:7px;justify-content:space-between}header{padding:3px 0 9px}em{font:italic bold 24px Georgia;letter-spacing:-1px}b,output{color:#ff7945}small,output,aside{font:12px monospace}small{color:#bfc7ce}button{font:inherit;font-weight:600;color:inherit;background:#212832;border:1px solid #3b444f;padding:10px;border-radius:5px;cursor:pointer;touch-action:manipulation}button:disabled{opacity:.44}header button{padding:5px 10px;font-size:13px}nav button{flex:1;font:13px monospace;padding:8px 0}button.sel,#pull,dialog button:first-of-type{background:#ee5427;color:white;border-color:transparent}h1{font-size:28px;margin:10px 0 3px;letter-spacing:-1px}p{margin:4px 0 10px;color:#c4cdd6;font-size:14px}article{background:#1c232d;border:1px solid #414a54;overflow:hidden;border-radius:6px}section,aside{padding:6px 9px;font-size:12px}section button{font-size:13px;padding:6px 9px;border:none}section span{margin-left:auto}canvas{display:block;width:100%;height:clamp(250px,40svh,410px);touch-action:none;user-select:none}#tip{color:#ffcfaa;font-size:13px;min-height:36px;padding:8px 0}input{accent-color:#fc6a34;width:100%;margin:0;min-width:0;height:34px}label{display:flex;gap:10px;align-items:center;font-size:13px;white-space:nowrap}footer button{flex:1;font-size:14px;padding:12px 1px}footer{margin:6px 0 14px}dialog{background:#161e28;border:1px solid #45505c;color:inherit;border-radius:12px;padding:24px;width:min(92%,400px)}dialog::backdrop{background:#050c16cc}dialog button{width:100%;margin:5px 0}dialog p{line-height:1.8}h2{margin:6px 0 14px}#review button{font-size:12px;white-space:nowrap;padding:6px}#night{position:fixed;inset:0;background:#040d19}#night canvas{height:100%}#letter{position:absolute;inset:0;display:grid;place-content:center;text-align:center;line-height:2;font-family:serif;background:#030b17ca;transition:opacity 1.8s}#letter p{color:#fff0ca;font-size:17px}#skip{position:absolute;top:20px;right:20px} [hidden]{display:none!important}#hint{font-size:11px;color:#8f9aa8}#secret{width:100%}@media(max-height:730px){main{padding-top:4px}canvas{height:35svh}h1{font-size:23px;margin-top:5px}header{padding:2px 0 5px}}
+</style><main>
+<header><a href="./#nightshift" style="color:inherit;text-decoration:none;font-size:13px;padding:6px 0">← 回主页</a><small>研究室的夜班</small><button id="audio">声音关</button><button id="help">玩法</button></header>
+<nav></nav><div style="display:flex;align-items:center;justify-content:space-between"><h1></h1><small id="best"></small></div><p id="desc"></p>
+<article><section><button>俯视</button><button>剖面</button><button>温度场</button><span id="state"></span></section><canvas id="plate"></canvas><aside></aside></article>
+<div id="tip"></div><label id="review" hidden><button id="slow">慢放 ¼×</button><input type="range" id="seek" min="0" max="99" aria-label="回放进度"><button id="back">继续焊接</button></label>
+<label>激光功率<input id="power" type="range" min="20" max="100" value="55"><output></output></label>
+<footer><button id="reset">换块钢板</button><button id="demo">看我焊一次</button><button id="pull">拉一下试试</button></footer><button hidden id="secret">再回一次研究室</button><div id="hint">QIAO　/　游戏简化模型 · 非工程仿真</div>
+</main><dialog></dialog><div id="night" hidden><canvas id="room"></canvas><div id="letter"><p>一个问题，翻来覆去想了好几个星期。<br>突然有一天，大半夜的，<br>哎，想通了。</p><h2>那一会儿是真高兴。</h2><p>后来工作了，倒很少再有过<br>那种高兴劲儿。</p><p>谢谢你陪我，<br>又在研究室里待了一会儿。</p><button id="leave">关灯，回家。</button></div><button id="skip">跳过片头</button></div>
+<script>const $=s=>document.querySelector(s),el=s=>$('#'+s),v=el('plate'),c=v.getContext('2d'),P=el('power'),D=$('dialog'),cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),now=()=>performance.now()
+const levels=[
+['初来乍到','按住橙圈，沿接缝往下拖。试着用五秒走到底。',55,48],
+['手稳一点儿','接缝弯了。看准橙圈上面的光点，转弯别停太久。',55,54],
+['薄如蝉翼','薄板容易烧穿。先想想，功率要不要往下调？',55,59],
+['Honda 的一天','车身板件有两个急弯，手腕放松，跟着虚线走。',47,63],
+['今晚别回去了','上半段厚，下半段薄。中途可以松手，调好功率再继续。',65,64],
+['博士生的噩梦','中间有个隐藏问题。给你三块试样，去剖面里找找线索。',58,65]]
+let k=0,tries=0,mode=0,data=[],auto=false,down=false,play=false,t0,t1,px,spd=0,seek=-1,testing=false,testAt,score,weak,bad,shown,stepTime,nightAt,sound=false,ac,W,H,grain,records=Array(6).fill(0)
+try{records=JSON.parse(localStorage.nightQ||'null')||records}catch{}
+function tone(f,d=.08){if(!sound)return;try{ac??=new AudioContext();ac.resume();let a=ac.createOscillator(),b=ac.createGain();a.frequency.value=f;b.gain.value=.045;b.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);a.connect(b);b.connect(ac.destination);a.start();a.stop(ac.currentTime+d)}catch{}}
+el('audio').onclick=()=>{sound=!sound;el('audio').textContent=sound?'声音开':'声音关';tone(530)}
+function size(){W=v.clientWidth;H=v.clientHeight;v.width=W*2;v.height=H*2;c.setTransform(2,0,0,2,0,0);grain=document.createElement('canvas');grain.width=W;grain.height=H;let g=grain.getContext('2d'),a=g.createLinearGradient(0,0,W,H);['#343b45','#616b75','#404854','#505c68','#2d363e'].forEach((s,i)=>a.addColorStop(i/4,s));g.fillStyle=a;g.fillRect(0,0,W,H);for(let i=0;i<4200;i++){g.fillStyle=i%2?'#fff1':'#0001';g.fillRect(Math.random()*W,Math.random()*H,Math.random()*44,.5)}}
+size();window.onresize=size
+const X=i=>W*(.5+([1,4].includes(k)?.13*Math.sin(i*.06283):[3,5].includes(k)?.13*Math.sin(i*.079)+.035*Math.sin(i*.157):0)),Y=i=>30+(H-94)*i/100
+const thickness=i=>[1,1,.62,.85,i<50?1.18:.66,1][k],sink=i=>k===5&&i>=34&&i<68,need=i=>thickness(i)*(sink(i)?1.58:1)
+const count=()=>data.length,tip=s=>el('tip').textContent=s,full=()=>count()===100,won=i=>records[i]>=levels[i][3],all=()=>levels.every((l,i)=>won(i))
+function stage(){ $('nav').innerHTML=levels.map((l,i)=>'<button class="'+(i===k?'sel':'')+'">'+(won(i)?'✓ ':'')+'0'+(i+1)+'</button>').join('');document.querySelectorAll('nav button').forEach((b,i)=>b.onclick=()=>{if(!testing){k=i;tries=0;reset()}});el('best').textContent='最佳 '+records[k]+' / 100';el('secret').hidden=!all()}
+function view(i){mode=i;document.querySelectorAll('section button').forEach((b,j)=>b.classList.toggle('sel',j===i))}
+function reset(keep=false){
+ data=[];auto=play=testing=down=shown=false;seek=-1;spd=0;view(0);stage()
+ $('h1').textContent=levels[k][0];el('desc').textContent=levels[k][1]
+ if(!keep)P.value=levels[k][2];P.oninput();P.disabled=false;el('demo').disabled=false;el('reset').disabled=false;el('pull').disabled=true;el('demo').textContent='看我焊一次';el('review').hidden=true;el('slow').textContent='慢放 ¼×'
+ tip(k===5?'本轮第 '+(tries%3+1)+' 块试样。留意熔池底部。':'光点在手指前方。松手暂停，热量尽量保持在 100%。')
+}
+P.oninput=()=>$('output').textContent=P.value+'%'
+document.querySelectorAll('section button').forEach((b,i)=>b.onclick=()=>{if(testing)return;view(i);tip(['沿虚线拖动橙圈，松手暂停。','白色是小孔，橙色是熔池。拖动回放条观察不同位置。','越亮越热。留意有没有局部过热或中断。'][i])})
+function add(off,s){let i=count();data.push({off,s,e:P.value/55/s/need(i),t:now()});if(i%12===0)tone(230+s*95,.04)
+ if(full()){down=false;el('pull').disabled=el('review').hidden=false;el('seek').value=99;P.disabled=el('demo').disabled=true;el('back').textContent='看全貌';tip(auto?'示范完成。换块钢板，自己试试？示范不计分。':'焊好了。你猜它会从哪儿断？');tone(700,.13)}}
+function point(e){const a=v.getBoundingClientRect();return [e.clientX-a.left,e.clientY-a.top]}
+v.onpointerdown=e=>{if(auto||full()||mode||down)return;let [x,y]=point(e),i=count()
+ if(Math.hypot(x-X(i),y-Y(i)-37)>53)return tip('把手指放在橙圈上，再往下拖。')
+ v.setPointerCapture(e.pointerId);seek=-1;play=false;down=true;t1=now();px=x;spd=0;el('review').hidden=true;tip('保持匀速，看着光点。')}
+v.onpointermove=e=>{if(!down)return;let [x,y]=point(e),n=count(),m=cl(Math.round((y-67)/(H-94)*100),0,100)
+ if(m<=n)return;let t=now(),s=cl((m-n)*50/Math.max(5,t-t1),.25,4);spd=spd?.68*spd+.32*s:s
+ for(let j=n;j<m;j++)add(px+(x-px)*(j-n+1)/(m-n)-X(j),spd)
+ t1=t;px=x;if(!full()){let d=data.at(-1);tip(Math.abs(d.off)>14?'有点偏了，往接缝上靠。':d.e>1.45?'热量偏高。快一点，或者降低功率。':d.e<.65?'热量偏低。慢一点，或者提高功率。':'嗯，挺好。就照这个速度。')}}
+v.onpointerup=v.onpointercancel=v.onlostpointercapture=()=>{if(!down)return;down=false;if(count()){el('review').hidden=false;el('seek').max=count()-1;el('seek').value=count()-1;el('back').textContent='继续焊接';tip('松手就停。调完功率，从橙圈继续。')}}
+el('reset').onclick=()=>reset(!auto)
+el('demo').onclick=()=>{if(auto)return reset();reset();auto=true;t0=now();P.disabled=true;el('demo').textContent='停止示范';tip('可以切到剖面，看光点下面的金属液。')}
+el('seek').oninput=e=>{seek=+e.target.value;play=false;el('slow').textContent='慢放 ¼×'}
+el('slow').onclick=()=>{play=!play;if(seek<0||seek>=count()-1)seek=0;stepTime=now();el('slow').textContent=play?'暂停':'慢放 ¼×'}
+el('back').onclick=()=>{play=false;seek=-1;view(0);el('slow').textContent='慢放 ¼×';tip(full()?'点「拉一下试试」检查强度。':'从圆环继续往下走。')}
+function line(x,y,u,w,color,l=1){c.beginPath();c.moveTo(x,y);c.lineTo(u,w);c.strokeStyle=color;c.lineWidth=l;c.stroke()}
+function dot(x,y,r,s){c.fillStyle=s;c.beginPath();c.arc(x,y,r,0,7);c.fill()}
+function text(s,x,y,color='#fff1d5',font='12px monospace'){c.fillStyle=color;c.font=font;c.fillText(s,x,y)}
+function glow(x,y,r){let g=c.createRadialGradient(x,y,0,x,y,r);['#ffffff','#ffd354','#ff5c17b0','#ff370000'].forEach((a,i)=>g.addColorStop([0,.15,.42,1][i],a));c.fillStyle=g;c.fillRect(x-r,y-r,r*2,r*2)}
+function face(t,n){
+ let elapsed=testing?t-testAt:0,gap=cl((elapsed-1500)/380)*30
+ c.fillStyle='#090d12';c.fillRect(0,0,W,H)
+ for(let side of [-1,1]){
+ c.save();c.translate(gap*side,0);c.beginPath();let edge=side<0?0:W;c.moveTo(edge,0)
+ for(let i=0;i<=100;i++)c.lineTo((gap&&score>=85?W*.24:X(i))+side*2+(gap?Math.sin(i*15)*3:0),i===0?0:i===100?H:Y(i))
+ c.lineTo(edge,H);c.closePath();c.clip();c.drawImage(grain,0,0);let u=side<0?0:W-26;c.fillStyle='#151c26aa';c.fillRect(u,0,26,H)
+ for(let j=0;j<4;j++){let y=26+j*(H-52)/3;dot(u+13,y,7,'#111720');dot(u+12,y-1,5,'#838e99');line(u+8,y,u+16,y-2,'#242a34',2)}c.restore()}
+ if(!gap){for(let i=0;i<100;i+=4)line(X(i),Y(i),X(i+2),Y(i+2),'#eee9cfaa');text('START',X(0)-18,19);text('END',X(100)+15,Y(100)+4)}
+ if(k===4&&!testing){line(26,Y(50),W-26,Y(50),'#ffbf8377');text('厚板',34,Y(50)-9);text('薄板',34,Y(50)+18)}
+ for(let j=0;j<n;j++){let d=data[j],x=X(j)+d.off+(gap&&score>=85?gap:0),y=Y(j),r=cl(d.e*5,2,12)
+ if(gap&&score<85)continue
+ if(mode===2){glow(x,y,cl(d.e*21,5,52));continue}
+ dot(x,y,r,d.e>1.65?'#241912':d.e<.52?'#3e464d':'#b1b8bd');dot(x,y,r*.75,d.e>1.65?'#080909':'#737f8d')
+ let age=seek<0?t-d.t:(n-j)*50;if(age<680&&!testing)glow(x,y,(1-age/680)*22+1)}
+ if(testing){let f=cl(elapsed/1500);c.fillStyle='#111a26';c.fillRect(0,0,W,45);text('TENSILE TEST   '+Math.round(f*score)+'%',14,23);line(14,34,14+f*(W-28),34,'#ff7137',4)
+ if(gap){text(score>=85?'母材断裂':'焊缝断裂',W/2-37,H-21,'#ffb185','bold 18px sans-serif');if(score<85)dot(X(weak),Y(weak),6,'#fc6530')}return}
+ let x=X(n),y=Y(n)
+ if((auto&&!full()||down||seek>=0)&&n){x+=data[n-1].off;line(x-16,y-58,x,y,'#ff652f',4);line(x-16,y-58,x,y,'white');glow(x,y,37+Math.sin(t*.04)*4);for(let j=0;j<9;j++){let a=j*18.8+t*.003*j,l=(t*.1+j*11)%41;line(x+Math.cos(a)*l,y-Math.abs(Math.sin(a))*l,x+Math.cos(a)*(l+4),y-Math.abs(Math.sin(a))*(l+4),'#ffd584')}}
+ if(!auto&&!down&&!full()&&seek<0){dot(x,y,5,'#ff8341');line(x,y,x,y+21,'#ff934e');dot(x,y+37,18+Math.sin(t*.005)*2,'#ff7632');dot(x,y+37,15,'#4e3025');dot(x,y+37,6,'#ff9a5e');text(n?'继续':'按住',x+29,y+41)}
+}
+function section(t,n){
+ c.fillStyle='#101b29';c.fillRect(0,0,W,H);for(let i=0;i<W;i+=19)line(i,0,i,H,'#253648');for(let i=0;i<H;i+=19)line(0,i,W,i,'#253648')
+ let j=Math.max(n-1,0),e=data[j]?.e||0,x=W/2,y=H*.34,h=H*.31*thickness(j),z=Math.min(1.2,e*1.11)*h,w=Math.min(W*.36,24+e*48)
+ c.fillStyle='#546678';c.fillRect(0,y,W,h);line(x,y,x,y+h,'#0d121b',3)
+ if(sink(j)){c.fillStyle='#3681ae';c.fillRect(0,y+h-6,W,10);text('这里散热快',10,y+h+21,'#92dbff')}
+ text('截面  '+n+'%',10,20);line(x,20,x,y,'#ff662e',6);text('LASER',x+13,28)
+ if(e){let g=c.createLinearGradient(x,y,x,y+z);g.addColorStop(0,'#ffdb54');g.addColorStop(1,'#ed4115');c.fillStyle=g;c.beginPath();c.moveTo(x-w,y);c.bezierCurveTo(x-w*.3,y+z*.3,x-w*.44,y+z,x,y+z);c.bezierCurveTo(x+w*.44,y+z,x+w*.3,y+z*.3,x+w,y);c.fill()
+ c.fillStyle='#fff7df';c.beginPath();c.moveTo(x-8,y);c.lineTo(x,y+.65*z);c.lineTo(x+8,y);c.fill();glow(x,y,22)
+ for(let a=0;a<22;a++){let f=t*.002+a*2.3;dot(x+(a%2?1:-1)*w*(.29+.15*Math.cos(f)),y+z*(.32+.22*Math.sin(f)),1.6,'#fff8c5')}
+ if(e>1.65){c.fillStyle='#090f17';c.fillRect(x-8,y+h*.7,16,h*.55)}
+ if(sink(j)&&e<.85)for(let i=-1;i<2;i++)dot(x+i*8,y+z*.8,3,'#622818')
+ line(x,y+z*.4,53,y-19,'#fff');text('小孔',18,y-18);line(x+w*.35,y+z*.4,W-59,y-19,'#fff');text('熔池',W-54,y-18)}
+ text(!e?'先在俯视图焊一段吧':e>1.65?'热量过高 · 烧穿风险':e<.82?'熔深不足':'熔深良好',16,H-17,'#ffcf88','bold 15px sans-serif')
+}
+function dialog(title,copy,actions){
+ D.innerHTML='<small>OSAKA　 /　NIGHT SHIFT</small><h2>'+title+'</h2><p>'+copy+'</p>'
+ for(let [label,fn] of actions){let b=document.createElement('button');b.textContent=label;b.onclick=()=>{D.close();fn()};D.append(b)}
+ D.showModal()
+}
+el('help').onclick=()=>dialog('今晚借你一台激光器。','按住橙圈往下走，让前方的光点对准虚线。移动越慢、功率越高，留下的热量越多。松手可以调功率，也能看这一段的剖面。<br><br>走到终点再拉伸。强度由整条焊缝和最弱一段共同决定，满 85 分会拉断母材。示范不计成绩。<br><br>六关都亲手焊一遍，先别急着关灯。<br><br>温度、流动、气孔及断裂均为游戏示意。',[['开工',()=>{}]])
+function assess(){
+ let a=data.map(d=>cl(1-Math.max(0,Math.abs(1-d.e)-.2))*cl(1-Math.max(0,Math.abs(d.off)-5)/26))
+ let low=2;for(let i=0;i<=92;i++){let m=a.slice(i,i+8).reduce((x,y)=>x+y)/8;if(m<low){low=m;weak=i+4}}
+ score=Math.round(78*a.reduce((x,y)=>x+y)/100+22*low)
+ let d=data[weak];bad=Math.abs(d.off)>14?'偏离接缝':d.e>1.28?'热量过高':sink(weak)?'中段散热太快':'熔深不足'
+}
+el('pull').onclick=()=>{if(!full()||testing)return;assess();view(0);seek=-1;play=false;shown=false;testing=true;testAt=now();el('review').hidden=el('pull').disabled=el('reset').disabled=true;tip('夹具开始加载。盯紧刚才手抖的地方。');tone(130,.3)}
+function report(){
+ shown=true;let pass=!auto&&score>=levels[k][3]
+ if(!auto){tries++;records[k]=Math.max(records[k],score);try{localStorage.nightQ=JSON.stringify(records)}catch{}stage()}
+ let words=auto?'刚才是我焊的。现在轮到你了。':score>=85?'哦哟。你当年要是在我们研究室就好了。':pass?'嗯，这两块钢板，算是认识了。':tries>=5?'没事儿。我当年也没少在这件事儿上浪费青春。':bad==='热量过高'?'嗯，孔打得挺圆的。不过咱们今天做的是焊接。':bad==='偏离接缝'?'你是不是也有点儿想家了？':'表面看着还挺像那么回事儿。咱们切开看看。'
+ let buttons=[]
+ if(pass)buttons.push(all()?['等等，研究室的灯还亮着。',night]:['下一项实验 →',()=>{k=levels.findIndex((l,i)=>!won(i));tries=0;reset()}])
+ buttons.push(['看看最弱的剖面',()=>{testing=false;el('review').hidden=el('reset').disabled=false;seek=weak;el('seek').value=weak;view(1);tip('拖动回放条看看前后。换块钢板再试试。')}],['再焊一次',()=>reset(!auto)])
+ dialog((auto?'示范':pass?'焊住了':'再来一块？')+'　<b>'+score+' 分</b>', '合格线 '+levels[k][3]+' 分　·　'+(score>=85?'母材断裂':'焊缝 '+weak+'% 处断裂')+'<br><br>'+words+(!auto&&!pass?'<br><br>'+bad+'。'+({'偏离接缝':'看着光点，提前转弯。','热量过高':'试试降一点功率。','中段散热太快':'走到三分之一处先提高功率，过了三分之二再调回来。','熔深不足':'走慢一点，或者加点功率。'})[bad]+(k===5&&tries%3===0?'<br>这轮试样用完了。下一轮再试。':''):''),buttons)
+}
+D.oncancel=e=>{if(testing)e.preventDefault()}
+function frame(t){
+ requestAnimationFrame(frame);if(!el('night').hidden||D.open)return
+ if(auto&&!full()){while(count()<Math.min(100,Math.floor((t-t0)/50))){P.value=Math.round(55*need(count()));P.oninput();add(1,1)}}
+ if(down&&count()&&t-t1>330){data.at(-1).e=Math.min(3,1+(t-t1)/600);data.at(-1).t=t;tip('停太久，这一小块快烧穿了。')}
+ if(play){seek+=(t-stepTime)/200;stepTime=t;if(seek>=count()-1){seek=count()-1;play=false;el('slow').textContent='慢放 ¼×'}el('seek').value=seek}
+ let n=seek<0?count():Math.floor(seek)+1,d=data[n-1];el('seek').max=Math.max(0,count()-1)
+ if(mode===1)section(t,n);else face(t,n)
+ let status=testing?'拉伸试验':seek>=0?'回放':full()?'已完成':down||auto?'焊接中':count()?'已暂停':'等待起焊'
+ if(el('state').textContent!==status)el('state').textContent=status
+ let m='<span>进度 '+n+'%</span><span>热量 <b>'+(d?Math.round(d.e*100)+'%':'—')+'</b></span><span>速度 '+(!d?'—':d.s>1.4?'偏快':d.s<.68?'偏慢':'平稳')+'</span>'
+ if($('aside').innerHTML!==m)$('aside').innerHTML=m
+ if(testing&&!shown&&t-testAt>2500)report()
+}
+function night(){testing=false;el('night').hidden=false;nightAt=now();el('letter').style.opacity=0;el('letter').style.pointerEvents='none';el('skip').hidden=false;roomFrame()}
+el('secret').onclick=night;el('skip').onclick=()=>nightAt=now()-13000;el('leave').onclick=()=>{el('night').hidden=true;k=tries=0;reset()}
+function roomFrame(){
+ if(el('night').hidden)return
+ let v=el('room'),g=v.getContext('2d'),w=v.width=innerWidth,h=v.height=innerHeight,t=(now()-nightAt)/1000
+ function box(x,y,a,b,color){g.fillStyle=color;g.fillRect(x,y,a,b)}
+ let sky=g.createLinearGradient(0,0,0,h*.46);sky.addColorStop(0,'#071427');sky.addColorStop(1,'#49456a');box(0,0,w,h,sky)
+ for(let i=0;i<70;i++)box((i*137)%w,(i*53)%(h*.24),1,1,'#fff9')
+ g.fillStyle='#f9e6bd';g.beginPath();g.arc(w*.72,h*.13,14,0,7);g.fill()
+ for(let i=0;i<21;i++){let y=h*(.31+.084*Math.sin(i*29));box(i*w/21,y,w/21+1,h,'#101829');for(let j=0;j<22;j++)if(Math.cos(i*12+j*4)>.42)box(i*w/21+3+j%2*7,y+6+Math.floor(j/2)*9,3,4,'#d7ac72')}
+ box(w*.43,0,9,h,'#060c15');box(0,h*.2,w,7,'#060c15');box(0,h*.41,w,h,'#0c121c');box(0,h*.8,w,h,'#29282c')
+ let a=Math.min(w*.83,450,h*.56),x=(w-a)/2,y=h*.46
+ box(x+a*.43,y+a*.6,a*.14,a*.13,'#38404a');box(x-9,y-9,a+18,a*.62+18,'#343a41');box(x,y,a,a*.62,'#051923')
+ g.font='12px monospace';g.fillStyle='#b6d4eb';g.fillText('大阪大学　/　02:17',18,34)
+ g.fillStyle='#9fded4';g.fillText('ITERATION  '+Math.min(8192,Math.floor(t*911)),x+12,y+21);g.fillText('RESIDUAL   '+Math.pow(10,-Math.min(8,t*.9)).toExponential(2),x+12,y+38)
+ for(let i=0;i<68;i++)for(let j=0;j<18;j++){let z=Math.exp(-8*(i/34-1)**2-3*(j/18)**2)*(1+.16*Math.sin(t*3+i/6)*Math.exp(-t*.3));box(x+a*(.05+.9*i/68),y+a*(.26+j*.014),a/68+1,a*.014+1,'hsl('+(226-210*z)+',85%,'+(16+47*z)+'%)')}
+ for(let i=0;i<40;i++)box(x+a*(.5+(i%2?1:-1)*(.13+.09*Math.cos(t+i))),y+a*(.36+.075*Math.sin(t+i)),1.6,1.6,'#fff9')
+ g.fillStyle='#b9ffab';g.fillText(t>9?'CONVERGED.':Math.floor(t*2)%2?'_':'',x+12,y+a*.59)
+ if(t>11){el('letter').style.opacity=1;el('letter').style.pointerEvents='auto';el('skip').hidden=true;tone(690,.8);return}
+ requestAnimationFrame(roomFrame)
+}
+reset();requestAnimationFrame(frame)
+</script></html>
